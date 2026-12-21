@@ -346,6 +346,50 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
 .srow i{font:700 12px var(--rd);font-style:normal;color:var(--gold2);flex:0 0 34px}
 .srow span{color:#c8cedb;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* ── cinematic look (색감) ── */
+.lookbox{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.look-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.look-head b{font:800 14px var(--rd);color:var(--gold2)}
+.look-head span{font:600 12px var(--rd);color:var(--dim)}
+.lookchip{min-height:44px;padding:7px 12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:700 13px/1.2 var(--rd);cursor:pointer;display:inline-flex;align-items:center;gap:8px;touch-action:manipulation;text-align:left}
+.lookchip i{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,var(--sw1),var(--sw2))}
+.lookchip small{display:block;font:500 11px/1.25 var(--rd);color:var(--dim);margin-top:2px}
+.lookchip.on{background:var(--gold);border-color:var(--gold);color:#171307}
+.lookchip.on small{color:#4a3a0c}
+.lookchip.on i{border-color:#171307}
+.lookbox.compact{margin:0 0 10px;padding:10px 12px}
+
+/* ── 30초 뼈대 ── */
+.skelbox{margin:12px 0 0;padding:12px 14px;border-radius:14px;border:1px solid #4a3d1c;background:linear-gradient(180deg,#1d1a10,#13161d);display:flex;flex-direction:column;gap:8px}
+.skelbox .sk-hint{margin:0;font-size:12.5px;color:var(--dim);line-height:1.5}
+.skelbox .btn{align-self:flex-start}
+
+/* ── clip reco chips ── */
+.reco{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.reco-lbl{font:700 12.5px var(--rd);color:var(--gold2)}
+.reco-chips{display:flex;flex-direction:column;gap:6px}
+.reco-chip{min-height:44px;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:600 13.5px/1.4 var(--rd);cursor:pointer;text-align:left;touch-action:manipulation}
+.reco-chip:active{transform:scale(.99)}
+.reco-chip.on{border-color:var(--gold);background:#221c0f}
+.reco-hint{margin:0;font-size:12px;color:var(--dim2);line-height:1.45}
+
+/* ── start segment ── */
+.scene .scene-start{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.scene .scene-start .st-lbl{font:700 12px var(--rd);color:var(--dim);flex:none}
+.scene .scene-start select{flex:0 1 132px;width:auto;min-width:104px;min-height:44px;padding:0 8px;font-size:13px}
+.dur-note{font:600 11.5px var(--rd);color:var(--gold2);white-space:nowrap}
+
+/* ── script modal ── */
+.script-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.script-modal{position:fixed;inset:0;z-index:60;background:rgba(5,7,12,.84);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.script-panel{width:min(680px,100%);max-height:88dvh;overflow:auto;background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.script-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.script-head b{font:800 17px var(--rd);color:var(--gold2)}
+.script-pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:12px;font:500 14px/1.65 var(--rd);color:var(--text);user-select:text;-webkit-user-select:text;cursor:text}
+.script-actions{display:flex;flex-wrap:wrap;gap:8px}
+.stage-card .cs.credits{font-size:clamp(11px,2.1vw,16px);color:#ffe2a0}
+@media (min-width:700px){.script-modal{align-items:center}}
+
 /* ── toast ── */
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:86vw;padding:11px 16px;border-radius:999px;background:#f2eee4;color:#12141a;font:700 13.5px/1.35 var(--rd);text-align:center;z-index:99;opacity:0;transition:opacity .18s;pointer-events:none}
 .toast.show{opacity:1}
@@ -411,9 +455,10 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
 <!-- STEP 2 -->
 <section class="step" id="step2" data-step="2" hidden>
   <h2><span class="num">02</span>장르와 세계관 기획</h2>
-  <p class="lead">장르를 고르면 <b>세계 규칙 · 목표 · 방해 · 반전</b> 샘플이 나와요. 마음에 드는 카드를 불러오고 우리 조 이야기로 고쳐 보세요. 카드의 <b>✨ 추천 흐름까지 채우기</b>를 누르면 그 장르의 추천 5장면(도입→사건→위기→반전→결말)이 타임라인에 한 번에 들어가요.</p>
+  <p class="lead">장르를 고르면 <b>세계 규칙 · 목표 · 방해 · 반전</b> 샘플이 나와요. 마음에 드는 카드를 불러오고 우리 조 이야기로 고쳐 보세요. 카드의 <b>✨ 추천 흐름까지 채우기</b>를 누르면 그 장르의 추천 5장면(도입→사건→위기→반전→결말)이 타임라인에 한 번에 들어가요. 시간이 없으면 <b>⚡ 30초 뼈대 잡기</b>로 제목·기획·5장면을 한 번에 채워도 돼요.</p>
   <h3 class="sub">장르</h3>
   <div class="chips" id="genrePick" role="group" aria-label="영화 장르"></div>
+  <div id="skelBox"></div>
   <h3 class="sub">기획 카드 <small>빈 칸만 채워 줘요</small></h3>
   <div class="concepts" id="conceptList"></div>
   <h3 class="sub">우리 조 기획</h3>
@@ -437,7 +482,7 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
 <!-- STEP 3 -->
 <section class="step" id="step3" data-step="3" hidden>
   <h2><span class="num">03</span>주인공 캐스팅과 대사</h2>
-  <p class="lead">주인공의 이름과 변형(인물 교체)을 정하고, 장면마다 <b>대사</b>와 <b>자막</b>을 우리 이야기로 바꿔요. 대사에 <b>{주인공}</b>이라고 쓰면 주인공 이름으로 바뀝니다.</p>
+  <p class="lead">주인공의 이름과 변형(인물 교체)을 정하고, 장면마다 <b>대사</b>와 <b>자막</b>을 우리 이야기로 바꿔요. 대사에 <b>{주인공}</b>이라고 쓰면 주인공 이름으로 바뀝니다. 장면 클립에 어울리는 <b>맞춤 대사 추천 칩</b>을 누르면 빈 화면 앞에서 막히지 않아요.</p>
   <div class="form-grid two">
     <label class="field"><span>주인공 이름 <span class="count" data-cnt="f-hero"></span></span>
       <input id="f-hero" maxlength="12" placeholder="예: 지우" autocomplete="off">
@@ -445,6 +490,21 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
     <label class="field"><span>친구(조연) 이름 <span class="count" data-cnt="f-partner"></span></span>
       <input id="f-partner" maxlength="12" placeholder="예: 민준 (비워도 돼요)" autocomplete="off">
       <em class="ferr" data-err="f-partner"></em></label>
+  </div>
+  <h3 class="sub">제작진 크레딧 <small>선택 입력 · 엔딩 크레딧과 포스터에 들어가요</small></h3>
+  <div class="form-grid two">
+    <label class="field"><span>감독 <span class="count" data-cnt="f-dir"></span></span>
+      <input id="f-dir" maxlength="12" placeholder="예: 김하늘" autocomplete="off">
+      <em class="ferr" data-err="f-dir"></em></label>
+    <label class="field"><span>작가 <span class="count" data-cnt="f-writer"></span></span>
+      <input id="f-writer" maxlength="12" placeholder="예: 이준호" autocomplete="off">
+      <em class="ferr" data-err="f-writer"></em></label>
+    <label class="field"><span>편집 <span class="count" data-cnt="f-editor"></span></span>
+      <input id="f-editor" maxlength="12" placeholder="예: 박서연" autocomplete="off">
+      <em class="ferr" data-err="f-editor"></em></label>
+    <label class="field"><span>발표자 <span class="count" data-cnt="f-host"></span></span>
+      <input id="f-host" maxlength="12" placeholder="예: 최지우" autocomplete="off">
+      <em class="ferr" data-err="f-host"></em></label>
   </div>
   <h3 class="sub">주인공 변형 — 인물 교체</h3>
   <div class="variants" id="variantList"></div>
@@ -462,6 +522,7 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
         <input id="f-caption" maxlength="70" placeholder="예: 방과 후, 3학년 2반 교실" autocomplete="off">
         <em class="ferr" data-err="f-caption"></em></label>
     </div>
+    <div class="reco" id="dlgReco"></div>
     <p class="hint"><button type="button" class="linkbtn" id="btnSuggest">추천 대사 넣어 보기</button></p>
     <div class="subdemo sub-classic" id="dlgDemo"></div>
   </div>
@@ -484,7 +545,8 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
 <!-- STEP 5 -->
 <section class="step" id="step5" data-step="5" hidden>
   <h2><span class="num">05</span>타임라인 구성</h2>
-  <p class="lead">다섯 장면을 <b>도입 → 사건 → 위기 → 반전 → 결말</b> 순서로 채워요. 위의 <b>추천 흐름</b>으로 한 번에 채우거나, 장면마다 클립·길이·전환 자막을 고르고 <b>↑ ↓</b>로 순서를 바꿔 흐름을 다듬으세요.</p>
+  <p class="lead">다섯 장면을 <b>도입 → 사건 → 위기 → 반전 → 결말</b> 순서로 채워요. 위의 <b>추천 흐름</b>으로 한 번에 채우거나, 장면마다 클립·<b>시작 구간</b>·길이·전환 자막을 고르고 <b>↑ ↓</b>로 순서를 바꿔 흐름을 다듬으세요. 맨 위에서 <b>영화 색감</b>도 고르면 5장면이 한 편의 영화처럼 같은 톤으로 통일돼요.</p>
+  <div class="lookbox" id="lookBox5"></div>
   <div class="flowbox" id="flowBox"></div>
   <div class="inline-confirm" id="flowConfirm" hidden></div>
   <div style="height:12px"></div>
@@ -500,7 +562,8 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
   <h2><span class="num">06</span>시네마틱 상영</h2>
   <div id="screenBlocked" hidden></div>
   <div id="screenMain" hidden>
-    <p class="lead">레터박스 화면에 자막 타이포를 얹어 우리 영화를 상영해요. 한 번에 클립 하나씩만 재생되고, 장면이 바뀔 때 <b>전환 자막</b>이 살짝 떠올라요.</p>
+    <p class="lead">레터박스 화면에 자막 타이포를 얹어 우리 영화를 상영해요. 한 번에 클립 하나씩만 재생되고, 장면이 바뀔 때 <b>전환 자막</b>이 살짝 떠올라요. 아래 <b>영화 색감</b>을 바꾸면 상영 화면과 내보내기 영상에 똑같이 입혀지고, <b>📜 발표자 대본</b>으로 발표를 준비할 수 있어요.</p>
+    <div class="lookbox compact" id="lookBox6"></div>
     <div class="stage" id="stage">
       <video id="scrV" playsinline preload="none"></video>
       <div class="stage-fade" id="scrFade"></div>
@@ -523,7 +586,18 @@ h3.sub small{font:600 12px var(--rd);color:var(--dim2);margin-left:auto}
       <button type="button" class="btn sm" id="btnSkip" disabled>건너뛰기 ▸</button>
     </div>
     <p class="hint">장면 버튼을 누르면 그 장면부터 바로 이어서 상영해요. 상영이 끝나면 7단계에서 영상과 포스터로 내보낼 수 있어요.</p>
+    <div class="script-row"><button type="button" class="btn sm goldline" id="btnScript">📜 발표자 대본 보기 / 복사</button></div>
     <div class="pnav"><button type="button" class="btn ghost" data-goto="5">← 타임라인</button><button type="button" class="btn primary" data-goto="7">다음 · 내보내기 →</button></div>
+  </div>
+  <div class="script-modal" id="scriptModal" hidden>
+    <div class="script-panel" role="dialog" aria-modal="true" aria-labelledby="scriptTitle">
+      <div class="script-head"><b id="scriptTitle">📜 발표자 대본</b><button type="button" class="btn sm ghost" id="btnScriptClose">닫기 ✕</button></div>
+      <pre class="script-pre" id="scriptText" tabindex="0"></pre>
+      <div class="script-actions">
+        <button type="button" class="btn primary" id="btnScriptCopy">📋 대본 복사</button>
+        <span class="hint" id="scriptCopyStatus" role="status" aria-live="polite" style="margin:0;align-self:center"></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -674,6 +748,21 @@ function clipSrc(kind, c){
   }).catch(() => '');
 }
 const spritePos = i => 'background-position:' + ((i % SPRITE_COLS) * 20) + '% ' + (Math.floor(i / SPRITE_COLS) * (100 / (SPRITE_ROWS - 1))) + '%';
+/* 클립을 통째로 받아 Blob URL로 — 서버가 Range 요청을 지원하지 않을 때(로컬 파이썬 서버 등)도
+   시작 구간(2초·4초)으로 정확히 seek할 수 있게 한다. Blob URL은 항상 seek 가능. */
+const blobUrlCache = new Map();
+function toBlobUrl(url){
+  if (!url || url.startsWith('blob:') || url.startsWith('data:')) return Promise.resolve(url);
+  if (blobUrlCache.has(url)) return blobUrlCache.get(url);
+  const p = fetch(url).then(r => { if (!r.ok) throw new Error('clip ' + r.status); return r.blob(); })
+    .then(b => URL.createObjectURL(new Blob([b], {type:'video/mp4'})));
+  blobUrlCache.set(url, p);
+  p.catch(() => blobUrlCache.delete(url));
+  return p;
+}
+function videoSeekable(v){
+  try { return !!(v.seekable && v.seekable.length && v.seekable.end(v.seekable.length - 1) > 0.05); } catch(e){ return false; }
+}
 
 const VARIANTS = [
  {id:'ordinary', name:'평범한 고등학생', desc:'평범하지만 호기심이 많다'},
@@ -697,6 +786,58 @@ const SUGGEST = {
  '반전': ['잠깐… 이거 우리 반 열쇠잖아?', '처음부터 우리 편이었어?', '그때 그 목소리의 주인이었구나.', '아니, 이게 진짜라고?'],
  '결말': ['그래도 우리는 해냈다.', '내일도 여기서 보자.', '이 비밀은 우리들만의 것.', '다음 이야기는 또 다른 교실에서.']
 };
+
+/* ── 영화 색감(시네마틱 컬러 필터) 4종 — 6단계 <video> CSS filter + 7단계 Canvas ctx.filter 공용 ── */
+const CLIP_LEN = 8;   // 클립 한 편 길이(초)
+const FILTERS = [
+  {id:'cine',   name:'기본 시네마',     desc:'따뜻한 필름 대비', css:'contrast(1.08) saturate(1.12) sepia(0.14) brightness(1.02)', sw1:'#ffd27a', sw2:'#8a4b2a'},
+  {id:'cool',   name:'차가운 미스터리', desc:'서늘한 틸-블루',   css:'contrast(1.12) brightness(0.94) saturate(0.86) sepia(0.32) hue-rotate(168deg)', sw1:'#6fd3e0', sw2:'#1b3a6b'},
+  {id:'sunset', name:'노을 청춘',       desc:'따뜻한 골든아워',   css:'sepia(0.36) saturate(1.38) hue-rotate(-16deg) brightness(1.06) contrast(1.03)', sw1:'#ffb45c', sw2:'#c2452d'},
+  {id:'vivid',  name:'선명한 코미디',   desc:'밝고 쨍한 톤',      css:'saturate(1.5) contrast(1.1) brightness(1.1)', sw1:'#ffe14a', sw2:'#2ea6ff'}
+];
+const FILTER_BY_ID = {}; FILTERS.forEach(f => FILTER_BY_ID[f.id] = f);
+const GENRE_LOOK = {좀비:'cine', 공포:'cool', 미스터리:'cool', 코미디:'vivid', 로맨스:'sunset', 청춘:'sunset', 스포츠:'cine'};
+const LOGLINES = {
+  좀비: '수업 종이 울린 뒤, 학교가 좀비들 차지가 되었다.',
+  공포: '불 꺼진 교실, 라디오에서 누군가 우리를 부른다.',
+  미스터리: '매일 사라지는 숙제, 단서는 시장 골목에서 시작된다.',
+  코미디: '마지막 간식 하나를 두고 벌어지는 교실 대소동.',
+  로맨스: '비 오는 날에만 진심을 말할 수 있는 두 사람.',
+  청춘: '졸업 전 마지막 금요일, 숨겨 둔 타임캡슐을 찾아 떠난다.',
+  스포츠: '종료 1초 전, 한 골 차로 지고 있는 결승전.'
+};
+const SKEL_DURS = [4, 6, 6, 6, 8];   // 합계 30초
+
+/* ── 24개 클립별 맞춤 대사 추천 (클립 상황 전용 · 금칙어 없음) ── */
+const CLIP_LINES = {
+ '01': ['수업 종이 울렸는데… 복도에 아무도 없어.', '쉿! 소리 내면 들켜. 발소리만 따라와.', '체육관 쪽 불이 꺼졌어. 저리로 가야 해.'],
+ '02': ['비 오는 골목에 우산 쓴 사람이 서 있었어.', '저 사람… 아까부터 같은 자리에 있는 것 같아.', '우산 밑 얼굴이 잘 안 보여. 따라가 볼까?'],
+ '03': ['라디오가 꺼져 있는데 누가 말을 걸어와.', '지금… 누가 내 이름을 불렀어?', '채널을 돌려도 같은 목소리만 나와.'],
+ '04': ['마지막 푸딩은 내 거야. 손대지 마.', '눈 떼지 마라… 먼저 움직이는 쪽이 지는 거야.', '셋까지 세면 반으로 나누자? 셋!'],
+ '05': ['우산 하나뿐인데… 같이 들어갈래?', '어깨 젖는 거 신경 쓰지 마. 나는 괜찮아.', '비가 그칠 때까지 여기 서 있을까?'],
+ '06': ['이거… 3년 전에 우리가 묻은 상자 맞지?', '편지가 잔뜩 있어! 맨 위에 네 이름이 적혀 있어.', '해 질 때까지 다 읽어 보자.'],
+ '07': ['체육관 문이… 저절로 열리고 있어.', '문 뒤에 누가 있어. 발소리가 점점 가까워져.', '비상구는 왼쪽! 뛸 준비해.'],
+ '08': ['자전거 끌고 시장 골목을 뒤져 보자.', '어제 떨어진 영수증이 여기 꽂혀 있었어.', '이 표시… 누가 일부러 남긴 단서야.'],
+ '09': ['아무도 없는데 피아노가 저절로 눌려.', '저 음… 방금 우리가 부른 노래잖아.', '피아노 뚜껑을 덮어! 얼른 나가자.'],
+ '10': ['마지막 삼각김밥… 동시에 손대지 않기로 하자.', '나 오늘 점심 못 먹었어. 양보해 줄 수 있어?', '가위바위보로 정하자! 지는 사람이 한턱 쏘기.'],
+ '11': ['우산이 뒤집혔어! 저기 정문에서 도와줘!', '바람이 너무 세잖아… 서로 잡아 줘!', '이 우산, 오늘 따라 왜 이렇게 약해.'],
+ '12': ['책 사이에 손편지가 끼워져 있었어.', '편지 끝에 네 이니셜이 적혀 있어…', '조용히 해. 사서 선생님한테 들키면 끝이야.'],
+ '13': ['드디어 우리 무대다. 마지막 곡이야!', '손은 떨리는데… 얼굴은 웃고 있네.', '무슨 일이 있어도 끝까지 연주하자!'],
+ '14': ['엘리베이터 문 열리자 종이비행기가 날아왔어!', '종이비행기에 장소가 적혀 있어. 다음 장소는 어디지?', '문 닫기 전에 탈 거야? 빨리 결정해!'],
+ '15': ['종료 1초 전… 이 한 골이면 이겨!', '숨 고르고, 골대 구석만 보면서 차.', '가자! 우리 팀을 믿어!'],
+ '16': ['첫눈이다! 이번엔 반드시 이긴다!', '눈 뭉치가 너무 커… 엄폐물 뒤로!', '잠깐, 눈 뭉치 좀 만들어 줘. 셋에 던진다!'],
+ '17': ['방송실 마이크에서 어제 목소리가 다시 들려.', '이 목소리… 틀림없이 우리 반 누구야.', '녹음 버튼을 눌러. 증거를 남겨야 해.'],
+ '18': ['고양이가 내 숙제를 물고 달아났어!', '점심시간 10분 남았어. 저 고양이 쫓아!', '고양이 앞에 참치를 놓아 봐. 그럼 멈출 거야.'],
+ '19': ['마지막 떡을 동시에 집었잖아!', '좋아, 가위바위보로 정하자. 한 번만!', '먹고 나면 내가 떡볶이 이거 다 사 줄게.'],
+ '20': ['너… 언제부터 거기 있었어?', '이 초상화, 내가 널 그리고 있던 거야.', '잠깐만, 코 좀 웃어. 잘 안 그려지잖아.'],
+ '21': ['바람아, 내 노트 좀 붙잡아 줘!', '마지막 노트에 내가 하고 싶던 말이 적혀 있어.', '노을 진 김에… 나 할 말 있어.'],
+ '22': ['급식실 마지막 소시지, 내가 먼저 봤어!', '줄 서기가 무섭잖아. 한 조각만 나눠!', '숟가락을 무기로? 장난치지 말고 빨리 가자!'],
+ '23': ['사물함이 저절로 열렸어… 쪽지가 떨어졌다.', '쪽지에 적혀 있어 — "혼자 오면 안 돼."', '복도 불이 꺼지기 전에 확인하자.'],
+ '24': ['막차 온다! 우산 하나로 같이 뛰자!', '물어보는 거 잊지 마… 버스가 출발해!', '저기, 버스 번호 확인해 줘!']
+};
+
+/* ── 제작진 크레딧(선택 입력) ── */
+const CREDIT_FIELDS = [['dir','감독'],['writer','작가'],['editor','편집'],['host','발표자']];
 const CONCEPTS = [
  {genre:'좀비', title:'방과 후 좀비 학교', rules:'수업 종이 울리면 좀비는 소리를 못 듣는다. 복도 불이 꺼지면 움직임이 빨라진다.', goal:'잃어버린 친구를 찾아 체육관 비상구로 탈출한다.', obstacle:'교실마다 규칙이 다르고, 시계는 자꾸 거꾸로 간다.', twist:'알고 보니 좀비들은 우리를 밖으로 내보내려는 것이었다.', adv:'피 대신 추격과 긴장감으로 표현해요.'},
  {genre:'공포', title:'불 꺼진 3교시', rules:'종이 울려도 교실을 나가면 안 된다. 거울 속 모습이 한 박자 늦게 움직인다.', goal:'자정 전에 방송실 마이크를 끈다.', obstacle:'누군가 계속 우리 이름을 부른다.', twist:'목소리의 주인은 3년 전 우리 반이었다.', adv:'피 대신 소리와 그림자로 무섭게 만들어요.'},
@@ -851,8 +992,8 @@ const store = {
 };
 try { localStorage.setItem('mc.__t', '1'); localStorage.removeItem('mc.__t'); } catch(e){ storageOK = false; }
 
-function blankTL(){ return ROLES.map(() => ({clip:'', line:'', caption:'', trans:'', dur:8})); }
-function blankGroup(){ return { p:{rep:'', title:'', logline:'', genre:'', concept:'', poster:''}, plan:{rules:'', goal:'', obstacle:'', twist:''}, cast:{hero:'', variant:'', partner:'', sub:'classic'}, tl: blankTL() }; }
+function blankTL(){ return ROLES.map(() => ({clip:'', line:'', caption:'', trans:'', dur:8, start:0})); }
+function blankGroup(){ return { p:{rep:'', title:'', logline:'', genre:'', concept:'', poster:'', filter:''}, plan:{rules:'', goal:'', obstacle:'', twist:''}, cast:{hero:'', variant:'', partner:'', sub:'classic', credits:{dir:'', writer:'', editor:'', host:''}}, tl: blankTL() }; }
 const G = {};
 function gkey(g, part){ return 'mc.g' + g + '.' + part; }
 function loadGroups(){
@@ -863,6 +1004,7 @@ function loadGroups(){
       try { const raw = store.get(gkey(g, part)); if (raw) v = JSON.parse(raw); } catch(e){}
       if (!v || typeof v !== 'object') continue;
       if (part === 'tl' && Array.isArray(v)) v.forEach((x, i) => { if (i < 5 && x && typeof x === 'object') Object.assign(o.tl[i], x); });
+      else if (part === 'cast'){ Object.assign(o.cast, v); o.cast.credits = Object.assign({dir:'', writer:'', editor:'', host:''}, (v.credits && typeof v.credits === 'object') ? v.credits : {}); }
       else if (part !== 'tl') Object.assign(o[part], v);
     }
     G[g] = o;
@@ -874,14 +1016,20 @@ function saveSoon(g, part){
   const k = g + part; clearTimeout(saveTimers[k]);
   saveTimers[k] = setTimeout(() => save(g, part), 350);
 }
-let curG = 1, curStep = 1, dlgRole = '도입', libSel = null, libFilter = '전체', libLoadedId = null, expFps = 14, flowPending = null;
+let curG = 1, curStep = 1, dlgRole = '도입', libSel = null, libFilter = '전체', libLoadedId = null, expFps = 14, flowPending = null, skelPending = null;
 
 function claims(){
   const m = {};
   for (let g = 1; g <= NG; g++){ const rep = G[g].p.rep; if (rep){ (m[rep] = m[rep] || []).push(g); } }
   return m;
 }
-function sumDur(g){ return G[g].tl.reduce((a, s) => a + (s.dur || 8), 0); }
+function effDur(s){ const st = clampStart(s && s.start); return Math.max(1, Math.min((s && s.dur) || 8, CLIP_LEN - st)); }
+function sumDur(g){ return G[g].tl.reduce((a, s) => a + effDur(s), 0); }
+function clampStart(v){ v = +v || 0; return v === 2 || v === 4 ? v : 0; }
+function curFilter(d){ return FILTER_BY_ID[d.p.filter] || FILTERS[0]; }
+function lookCss(d){ return curFilter(d).css; }
+function creditList(d){ const c = (d.cast && d.cast.credits) || {}; return CREDIT_FIELDS.map(([k, l]) => (c[k] && String(c[k]).trim()) ? l + ' ' + String(c[k]).trim() : '').filter(Boolean); }
+function creditLine(d){ return creditList(d).join(' · '); }
 function fillTokens(s){
   const d = G[curG];
   return String(s == null ? '' : s)
@@ -948,6 +1096,7 @@ function collectIssues(g){
   add(2, '반전', d.plan.twist);
   add(3, '주인공 이름', d.cast.hero);
   add(3, '친구 이름', d.cast.partner);
+  CREDIT_FIELDS.forEach(([k, l]) => add(3, l + ' 이름', ((d.cast && d.cast.credits) || {})[k] || ''));
   ROLES.forEach((r, i) => { add(3, r + ' 대사', d.tl[i].line); add(3, r + ' 자막', d.tl[i].caption); add(5, r + ' 전환 자막', d.tl[i].trans); });
   return out;
 }
@@ -1068,8 +1217,49 @@ function renderStep2(){
         '<button type="button" class="btn sm primary" data-flow-go="' + cn.genre + '">덮어쓰기</button><button type="button" class="btn sm ghost" data-flow-cancel="1">취소</button></div>' : '') +
       '</article>';
   }).join('');
+  renderSkelBox();
   for (const [k] of PLAN_FIELDS){ const el = $('#f-' + k); el.value = d.plan[k]; validateEl(el, k); }
   updateCounts();
+}
+function renderSkelBox(){
+  const sb = $('#skelBox'); if (!sb) return;
+  const d = G[curG]; const g = d.p.genre;
+  if (g && !FLOWS[g]){ sb.innerHTML = ''; return; }
+  if (!g){
+    sb.innerHTML = '<div class="skelbox"><p class="sk-hint">장르를 고르면 <b>⚡ 30초 뼈대 잡기</b>로 제목·기획·5장면을 한 번에 채울 수 있어요.</p></div>';
+    return;
+  }
+  const pending = skelPending === g;
+  sb.innerHTML = '<div class="skelbox">' +
+    '<div class="fb-head"><b>⚡ 30초 뼈대 잡기</b><span class="fb-sub">' + esc(g) + ' · 5장면 합계 30초</span></div>' +
+    '<p class="sk-hint">제목·한 줄 설정·기획 4칸·추천 5장면(대사·자막·전환 자막·길이)을 한 번에 채우고, 그 장르에 어울리는 영화 색감까지 골라 줘요. 채운 뒤 3단계에서 우리 조 말로 고치면 돼요.</p>' +
+    '<button type="button" class="btn primary" data-skel="' + esc(g) + '">⚡ 30초 뼈대 잡기 (제목·기획·5장면 한 번에)</button>' +
+    (pending ? '<div class="inline-confirm"><span class="grow">이미 적어 둔 내용이 있어요. <b>' + esc(g) + ' 30초 뼈대</b>로 제목·기획·5장면을 덮어쓸까요?</span>' +
+      '<button type="button" class="btn sm primary" data-skel-go="' + esc(g) + '">덮어쓰기</button><button type="button" class="btn sm ghost" data-skel-cancel="1">취소</button></div>' : '') +
+    '</div>';
+}
+function projectHasContent(d){
+  return !!(d.p.title.trim() || d.p.logline.trim() || d.plan.rules.trim() || d.plan.goal.trim() || d.plan.obstacle.trim() || d.plan.twist.trim() || tlHasContent(d));
+}
+function requestSkeleton(genre){
+  if (!FLOWS[genre]) return;
+  if (projectHasContent(G[curG])){ skelPending = genre; flowPending = null; renderStep2(); renderStep5(); renderAside(); refreshSafety(); return; }
+  applySkeleton(genre);
+}
+function applySkeleton(genre){
+  const f = FLOWS[genre]; const cn = CONCEPTS.find(c => c.genre === genre);
+  if (!f || !cn) return;
+  const d = G[curG];
+  d.p.genre = genre;
+  d.p.title = cn.title;
+  d.p.logline = LOGLINES[genre] || '';
+  d.p.filter = GENRE_LOOK[genre] || 'cine';
+  d.plan = {rules: cn.rules, goal: cn.goal, obstacle: cn.obstacle, twist: cn.twist};
+  d.tl = f.clips.map((id, i) => ({clip:id, line:f.lines[i] || '', caption:f.captions[i] || '', trans:f.trans[i] || '', dur:SKEL_DURS[i] || 6, start:0}));
+  skelPending = null; flowPending = null; dlgRole = '도입';
+  save(curG, 'p'); save(curG, 'plan'); save(curG, 'tl');
+  renderAll();
+  toast('⚡ ' + genre + ' 30초 뼈대를 채웠어요! 3단계에서 대사와 이름을 우리 조 이야기로 고쳐 보세요.');
 }
 function applyConceptFields(genre){
   const cn = CONCEPTS.find(c => c.genre === genre); if (!cn) return -1;
@@ -1104,7 +1294,7 @@ function fillFlow(genre, applyCardFields){
   if (CONCEPTS.some(c => c.genre === genre)) applyConceptFields(genre);   // 빈 기획 칸·제목도 같이 채워 줌(이미 쓴 칸은 그대로)
   const d = G[curG];
   d.p.genre = genre;
-  d.tl = f.clips.map((id, i) => ({clip:id, line:f.lines[i] || '', caption:f.captions[i] || '', trans:f.trans[i] || '', dur:f.durs[i] || 8}));
+  d.tl = f.clips.map((id, i) => ({clip:id, line:f.lines[i] || '', caption:f.captions[i] || '', trans:f.trans[i] || '', dur:f.durs[i] || 8, start:0}));
   flowPending = null; dlgRole = '도입';
   save(curG, 'p'); save(curG, 'tl');
   renderAll();
@@ -1116,6 +1306,7 @@ function renderStep3(){
   const d = G[curG];
   $('#f-hero').value = d.cast.hero; $('#f-partner').value = d.cast.partner;
   validateEl($('#f-hero'), '주인공 이름'); validateEl($('#f-partner'), '친구 이름');
+  CREDIT_FIELDS.forEach(([k, l]) => { const el = $('#f-' + k); if (el){ el.value = (d.cast.credits || {})[k] || ''; validateEl(el, l + ' 이름'); } });
   $('#variantList').innerHTML = VARIANTS.map(v =>
     '<button type="button" class="variant' + (d.cast.variant === v.id ? ' on' : '') + '" data-variant="' + v.id + '"><b>' + esc(v.name) + '</b><span>' + esc(v.desc) + '</span></button>'
   ).join('');
@@ -1140,7 +1331,21 @@ function renderDlgPanel(){
     : '<span>장면 클립이 아직 없어요 ·</span><button type="button" class="linkbtn" data-goto="4">4단계에서 고르기</button>';
   $('#f-line').value = s.line; $('#f-caption').value = s.caption;
   validateEl($('#f-line'), dlgRole + ' 대사'); validateEl($('#f-caption'), dlgRole + ' 자막');
-  renderDlgDemo(); updateCounts();
+  renderDlgReco(); renderDlgDemo(); updateCounts();
+}
+function recoLinesFor(s, role){
+  const c = s && s.clip ? clipById(s.clip) : null;
+  if (c && CLIP_LINES[c.id] && CLIP_LINES[c.id].length) return {clip:c, lines:CLIP_LINES[c.id]};
+  return {clip:null, lines:SUGGEST[role] || []};
+}
+function renderDlgReco(){
+  const box = $('#dlgReco'); if (!box) return;
+  const d = G[curG]; const s = d.tl[ROLES.indexOf(dlgRole)];
+  const rr = recoLinesFor(s, dlgRole);
+  const cur = s.line || '';
+  box.innerHTML = '<span class="reco-lbl">' + (rr.clip ? '🎬 «' + esc(rr.clip.title) + '» 장면에 어울리는 대사' : '✨ ' + dlgRole + ' 장면에 어울리는 대사 — 4단계에서 클립을 고르면 그 장면 맞춤 대사가 나와요') + '</span>' +
+    '<div class="reco-chips">' + rr.lines.map(l => '<button type="button" class="reco-chip' + (cur === l ? ' on' : '') + '" data-reco-line="' + esc(l) + '">' + esc(l) + '</button>').join('') + '</div>' +
+    '<p class="reco-hint">눌러서 넣고, 그대로 쓰거나 우리 조 이야기로 고쳐 쓰세요.</p>';
 }
 function renderDlgDemo(){
   const d = G[curG]; const s = d.tl[ROLES.indexOf(dlgRole)];
@@ -1173,6 +1378,7 @@ function renderStep4(){
       '<span class="tt">' + esc(c.title) + '<span class="tg">' + esc(c.genres.join(' · ')) + (used.length ? ' → ' + used.join('·') : '') + '</span></span></button>';
   }).join('');
   renderLibPreview();
+  applyStageLook();
 }
 function renderLibPreview(){
   const box = $('#libPreview'), v = $('#libVideo');
@@ -1212,7 +1418,8 @@ function renderTlBar(){
   $('#tlBar').innerHTML = d.tl.map((s, k) => {
     const c = s.clip ? clipById(s.clip) : null;
     const gc = c ? 'background:var(--g-' + GENRE_KEY[c.genres[0]] + ')' : '';
-    return '<div class="seg' + (c ? '' : ' g-none') + '" style="flex:' + (s.dur || 8) + ' 1 0;' + gc + '"' + (c ? '' : ' data-dim="1"') + '><b>' + ROLES[k] + '</b><span>' + (s.dur || 8) + '초' + (c ? ' · ' + esc(c.title) : ' · 비어 있음') + '</span></div>';
+    const st = clampStart(s.start);
+    return '<div class="seg' + (c ? '' : ' g-none') + '" style="flex:' + effDur(s) + ' 1 0;' + gc + '"' + (c ? '' : ' data-dim="1"') + '><b>' + ROLES[k] + '</b><span>' + effDur(s) + '초' + (st ? ' · ' + st + '초부터' : '') + (c ? ' · ' + esc(c.title) : ' · 비어 있음') + '</span></div>';
   }).join('');
   $('#tlTotal').textContent = '전체 길이 약 ' + sumDur(curG) + '초  (도입 → 사건 → 위기 → 반전 → 결말)';
 }
@@ -1262,9 +1469,17 @@ function sceneTransRow(s, k){
   return '<div class="scene-trans"><label class="tr-lbl" for="f-trans-sel-' + k + '">전환 자막</label>' + sel + inp +
     '<em class="ferr" data-err="f-trans-' + k + '"></em></div>';
 }
+function sceneStartRow(s, k){
+  const st = clampStart(s.start);
+  return '<div class="scene-start"><label class="st-lbl" for="f-start-' + k + '">시작 구간</label>' +
+    '<select id="f-start-' + k + '" data-start="' + k + '" aria-label="' + ROLES[k] + ' 장면 시작 구간">' +
+    [0, 2, 4].map(v => '<option value="' + v + '"' + (st === v ? ' selected' : '') + '>' + v + '초부터</option>').join('') +
+    '</select></div>';
+}
 function renderStep5(){
   const d = G[curG], cm = claims();
   const sg = curGenre(d);
+  renderLookBoxes();
   renderFlowBox(); renderFlowConfirm();
   renderTlBar();
   $('#tlList').innerHTML = d.tl.map((s, k) => {
@@ -1280,8 +1495,10 @@ function renderStep5(){
         '<select class="scene-clip" data-scene="' + k + '" aria-label="' + ROLES[k] + ' 장면 클립">' + sceneClipOptions(s, k, sg) + '</select>' +
         '<div class="scene-line">' + (s.line ? '<span>“' + esc(fillTokens(s.line)) + '”</span>' : '<span class="dim">대사 없음</span>') + '<button type="button" class="linkbtn" data-edit-dlg="' + ROLES[k] + '">대사 고치기</button></div>' +
         sceneTransRow(s, k) +
+        sceneStartRow(s, k) +
         (others.length ? '<p class="sc-note">' + others.map(x => x + '조').join('·') + ' 대표 클립이에요. 제목·대사·결말이 다르면 괜찮아요.</p>' : '') +
-        '<label class="dur"><span>길이</span><input type="range" min="3" max="8" step="1" value="' + (s.dur || 8) + '" data-dur="' + k + '" aria-label="' + ROLES[k] + ' 장면 길이"><b>' + (s.dur || 8) + '초</b></label>' +
+        '<label class="dur"><span>길이</span><input type="range" min="3" max="8" step="1" value="' + (s.dur || 8) + '" data-dur="' + k + '" aria-label="' + ROLES[k] + ' 장면 길이"><b>' + effDur(s) + '초</b>' +
+          (effDur(s) < (s.dur || 8) ? '<span class="dur-note">' + CLIP_LEN + '초 클립 끝에서 자동 종료</span>' : '') + '</label>' +
       '</div></article>';
   }).join('');
   ROLES.forEach((r, k) => { const el = document.getElementById('f-trans-' + k); if (el) validateEl(el, r + ' 전환 자막'); });
@@ -1339,6 +1556,8 @@ function renderAside(){
       '<dl class="smeta">' +
         '<dt>장르</dt><dd>' + esc(d.p.genre || '아직 없음') + '</dd>' +
         '<dt>주인공</dt><dd>' + esc(d.cast.hero || '주인공') + (v ? ' · ' + esc(v.name) : '') + '</dd>' +
+        (creditLine(d) ? '<dt>제작진</dt><dd>' + esc(creditLine(d)) + '</dd>' : '') +
+        '<dt>색감</dt><dd>' + esc(curFilter(d).name) + '</dd>' +
         '<dt>장면</dt><dd>' + d.tl.filter(s => s.clip).length + '/5 · 약 ' + sumDur(curG) + '초</dd>' +
         '<dt>안전</dt><dd id="asideSafe">' + (iss.length ? '<b style="color:#ff9a9a">확인 필요 ' + iss.length + '건</b>' : '<b style="color:#7fd88f">통과</b>') + '</dd>' +
       '</dl>' +
@@ -1351,6 +1570,30 @@ function updateCounts(){
 }
 
 /* ══════════ 12. STEP 6: 게이트 & 상영 ══════════ */
+/* ── 영화 색감 선택 UI · 상영/미리보기 필터 적용 ── */
+function lookBoxHTML(d){
+  const cur = curFilter(d).id;
+  return '<div class="look-head"><b>🎨 영화 색감</b><span>5장면 모두 같은 필름 톤으로 통일 · 상영과 내보내기 영상에 똑같이 적용</span></div>' +
+    '<div class="chips">' + FILTERS.map(f => '<button type="button" class="lookchip' + (cur === f.id ? ' on' : '') + '" data-look="' + f.id + '" aria-pressed="' + (cur === f.id) + '" style="--sw1:' + f.sw1 + ';--sw2:' + f.sw2 + '"><i aria-hidden="true"></i><span>' + esc(f.name) + '<small>' + esc(f.desc) + '</small></span></button>').join('') + '</div>';
+}
+function renderLookBoxes(){
+  const d = G[curG];
+  const b5 = $('#lookBox5'), b6 = $('#lookBox6');
+  if (b5) b5.innerHTML = lookBoxHTML(d);
+  if (b6) b6.innerHTML = lookBoxHTML(d);
+}
+function applyStageLook(){
+  const css = lookCss(G[curG]);
+  try { scrV.style.filter = css; } catch(e){}
+  const lv = $('#libVideo'); if (lv) lv.style.filter = css;
+}
+function setLook(id){
+  if (!FILTER_BY_ID[id]) return;
+  G[curG].p.filter = id; save(curG, 'p');
+  renderLookBoxes(); applyStageLook(); renderAside();
+  if (curStep === 7) preparePosterDebounced();
+  toast('🎨 영화 색감: ' + curFilter(G[curG]).name + ' — 5장면 모두 이 톤으로 통일돼요.');
+}
 function blockedHTML(label, issues, missing){
   const items = issues.map(it => '<li><b>' + esc(it.cat) + '</b> “' + esc(it.term) + '” <span>— ' + esc(it.label) + '</span><button type="button" class="linkbtn" data-goto="' + it.step + '">고치기</button></li>').join('');
   const miss = missing.map(r => '<li><b>장면 클립 없음</b> <span>— ' + r + '</span><button type="button" class="linkbtn" data-goto="5">5단계로</button></li>').join('');
@@ -1371,6 +1614,7 @@ function renderStep6Gate(){
     blocked.hidden = true; blocked.innerHTML = '';
     if (main.hidden){ main.hidden = false; resetStageIdle(); }
   }
+  renderLookBoxes(); applyStageLook();
 }
 const scrV = $('#scrV');
 let screenGen = 0, screenRunning = false, screenFinish = null;
@@ -1411,6 +1655,7 @@ function resetStageIdle(){
   const genre = d.p.genre || (d.p.rep ? clipById(d.p.rep).genres[0] : '');
   $('#scrIdleSub').textContent = curG + '조' + (genre ? ' · ' + genre : '') + ' · 약 ' + sumDur(curG) + '초 · 장면 5개';
   $('#btnStop').disabled = true; $('#btnSkip').disabled = true;
+  applyStageLook();
   renderDots(-1);
 }
 function showTitleCard(){
@@ -1425,7 +1670,11 @@ function showEndCard(){
   try { scrV.pause(); } catch(e){}
   hideSceneTrans();
   const card = $('#scrCard');
-  card.innerHTML = '<p class="ck">끝</p><h3 class="ct">' + esc(d.p.title || '제목 없는 단편영화') + '</h3><p class="cs">출연 ' + esc(d.cast.hero || '주인공') + (v ? ' (' + esc(v.name) + ')' : '') + '</p><p class="cs dim">' + curG + '조 · 2026 단편영화 수업</p>';
+  const cl = creditLine(d);
+  card.innerHTML = '<p class="ck">끝</p><h3 class="ct">' + esc(d.p.title || '제목 없는 단편영화') + '</h3>' +
+    '<p class="cs">출연 ' + esc(d.cast.hero || '주인공') + (v ? ' (' + esc(v.name) + ')' : '') + '</p>' +
+    (cl ? '<p class="cs credits">' + esc(cl) + '</p>' : '') +
+    '<p class="cs dim">' + curG + '조 · 2026 단편영화 수업</p>';
   card.hidden = false; $('#scrSub').hidden = true; $('#scrRole').hidden = true; $('#scrCap').hidden = true;
   renderDots(-1);
 }
@@ -1442,16 +1691,63 @@ function renderSceneOverlay(i){
   $('.line', sub).textContent = line;
   renderDots(i);
 }
+function seekTo(v, t){
+  return new Promise(res => {
+    if (!t || Math.abs(v.currentTime - t) < 0.05){ try { v.currentTime = t; } catch(e){} res(); return; }
+    let done = false;
+    const fin = () => { if (done) return; done = true; clearTimeout(to); v.removeEventListener('seeked', fin); res(); };
+    const to = setTimeout(fin, 1500);
+    v.addEventListener('seeked', fin);
+    try { v.currentTime = t; } catch(e){ fin(); }
+  });
+}
+function waitMediaReady(v, want, ms){
+  return new Promise(res => {
+    if (v.readyState >= want) return res(true);
+    let done = false;
+    const evs = ['loadedmetadata','loadeddata','canplay','canplaythrough','error'];
+    const fin = ok => { if (done) return; done = true; clearTimeout(to); evs.forEach(n => v.removeEventListener(n, on)); res(ok); };
+    const on = () => { if (v.readyState >= want) fin(true); else if (v.error) fin(false); };
+    const to = setTimeout(() => fin(v.readyState >= want), ms);
+    evs.forEach(n => v.addEventListener(n, on));
+  });
+}
+async function seekPlayable(v, t, gen){
+  if (!t || Math.abs(v.currentTime - t) < 0.05){ try { v.currentTime = t; } catch(e){} return; }
+  for (let attempt = 0; attempt < 3; attempt++){
+    await seekTo(v, t);
+    if (gen !== screenGen) return;
+    if (Math.abs(v.currentTime - t) < 0.25) return;
+    await waitMediaReady(v, 4, 2500);   // 데이터가 덜 받아져 seek이 무시됐다면 끝까지 받을 때까지 기다려 다시 시도
+    if (gen !== screenGen) return;
+  }
+  await seekTo(v, t);
+}
 async function playScene(i, gen){
   const d0 = G[curG]; const s0 = d0.tl[i]; const c0 = clipById(s0.clip);
   renderSceneOverlay(i);
   const url = await clipSrc('preview', c0);
   if (gen !== screenGen || !url) return false;
+  if (scrV.dataset.src !== url){ scrV.dataset.src = url; try { scrV.preload = 'auto'; } catch(e){} scrV.src = url; try { scrV.load(); } catch(e){} }
+  applyStageLook();
+  await waitMediaReady(scrV, 2, 4000);
+  if (gen !== screenGen) return false;
+  const s = G[curG].tl[i];
+  const start = clampStart(s.start);
+  if (start > 0 && !videoSeekable(scrV)){
+    const burl = await toBlobUrl(url).catch(() => '');
+    if (gen !== screenGen) return false;
+    if (burl && burl !== url){
+      scrV.dataset.src = burl; scrV.src = burl; try { scrV.load(); } catch(e){}
+      await waitMediaReady(scrV, 2, 4000);
+      if (gen !== screenGen) return false;
+    }
+  }
+  await seekPlayable(scrV, start, gen);
+  if (gen !== screenGen) return false;
   return new Promise(res => {
-    const d = G[curG]; const s = d.tl[i]; const c = clipById(s.clip);
-    if (scrV.dataset.src !== url){ scrV.dataset.src = url; scrV.src = url; }
-    try { scrV.currentTime = 0; } catch(e){}
-    const dur = Math.min(8, s.dur || 8);
+    const dur = effDur(s);
+    const endT = start + dur;
     let done = false;
     const fin = () => {
       if (done) return; done = true;
@@ -1459,7 +1755,7 @@ async function playScene(i, gen){
       if (screenFinish === fin) screenFinish = null;
       res(gen === screenGen);
     };
-    const onTime = () => { if (scrV.ended || scrV.currentTime >= dur - 0.04) fin(); };
+    const onTime = () => { if (scrV.ended || scrV.currentTime >= endT - 0.04) fin(); };
     scrV.addEventListener('timeupdate', onTime); scrV.addEventListener('ended', fin); scrV.addEventListener('error', fin);
     screenFinish = fin;
     showSceneTrans(fillTokens(s.trans), gen);
@@ -1529,23 +1825,29 @@ function renderFpsOpts(){
 }
 let posterSeq = 0, posterTimer = null, grabClip = '', grabBusy = null;
 function preparePosterDebounced(){ clearTimeout(posterTimer); posterTimer = setTimeout(preparePoster, 250); }
-async function grabFrame(clipId){
-  const v = $('#grabV');
-  if (grabClip === clipId && v.readyState >= 2) return v;
-  const url = await clipSrc('master', clipById(clipId));
-  if (!url) return null;
+function loadGrab(v, url, clipId){
   return new Promise(resolve => {
-    let done = false;
-    const finish = ok => { if (done) return; done = true; clearTimeout(to); v.removeEventListener('seeked', onSeek); v.removeEventListener('loadeddata', onLoad); v.removeEventListener('error', onErr); grabClip = ok ? clipId : grabClip; resolve(ok ? v : null); };
-    const onLoad = () => { try { v.currentTime = Math.min(2.0, (isFinite(v.duration) ? v.duration : 8) * 0.25); } catch(e){ finish(false); } };
-    const onSeek = () => finish(true);
+    let done = false, want = 2.0;
+    const finish = ok => { if (done) return; done = true; clearTimeout(to); v.removeEventListener('seeked', onSeek); v.removeEventListener('loadeddata', onLoad); v.removeEventListener('error', onErr); grabClip = ok ? clipId : grabClip; resolve(ok); };
+    const onLoad = () => { want = Math.min(2.0, (isFinite(v.duration) ? v.duration : 8) * 0.25); try { v.currentTime = want; } catch(e){ finish(false); } };
+    const onSeek = () => { if (want > 0.3 && Math.abs(v.currentTime - want) > 0.25){ finish(false); return; } finish(true); };
     const onErr = () => finish(false);
-    const to = setTimeout(() => finish(v.readyState >= 2), 12000);
+    const to = setTimeout(() => finish(v.readyState >= 2 && Math.abs(v.currentTime - want) < 0.25), 12000);
     v.addEventListener('loadeddata', onLoad, {once:true});
     v.addEventListener('seeked', onSeek);
     v.addEventListener('error', onErr);
     v.preload = 'auto'; v.src = url; try{ v.load(); }catch(e){}
   });
+}
+async function grabFrame(clipId){
+  const v = $('#grabV');
+  if (grabClip === clipId && v.readyState >= 2) return v;
+  const url = await clipSrc('master', clipById(clipId));
+  if (!url) return null;
+  if (await loadGrab(v, url, clipId)) return v;
+  const burl = await toBlobUrl(url).catch(() => '');
+  if (burl && burl !== url && await loadGrab(v, burl, clipId)) return v;
+  return null;
 }
 async function preparePoster(){
   if ($('#exportMain').hidden) return;
@@ -1628,15 +1930,20 @@ function paintEndCard(ctx, W, H, d, g){
   ctx.fillStyle = '#05070c'; ctx.fillRect(0, 0, W, H);
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.font = '700 ' + (22 * s) + 'px ' + F_READ; ctx.fillStyle = '#ffd24a';
-  ctx.fillText('끝', W / 2, H * 0.38);
+  ctx.fillText('끝', W / 2, H * 0.30);
   const title = d.p.title || '제목 없는 단편영화';
   fitSize(ctx, title, W * 0.86, 76 * s, 28 * s, px => '400 ' + px + 'px ' + F_DISP);
-  ctx.fillStyle = '#f4efe2'; ctx.fillText(title, W / 2, H * 0.52);
+  ctx.fillStyle = '#f4efe2'; ctx.fillText(title, W / 2, H * 0.44);
   const v = VARIANTS.find(x => x.id === d.cast.variant);
   ctx.font = '600 ' + (26 * s) + 'px ' + F_READ; ctx.fillStyle = 'rgba(244,239,226,.82)';
-  ctx.fillText('출연 ' + (d.cast.hero || '주인공') + (v ? ' (' + v.name + ')' : ''), W / 2, H * 0.62);
-  ctx.font = '500 ' + (22 * s) + 'px ' + F_READ; ctx.fillStyle = 'rgba(244,239,226,.5)';
-  ctx.fillText(g + '조 · 2026 단편영화 수업', W / 2, H * 0.69);
+  ctx.fillText('출연 ' + (d.cast.hero || '주인공') + (v ? ' (' + v.name + ')' : ''), W / 2, H * 0.54);
+  const cl = creditLine(d);
+  if (cl){
+    ctx.font = '600 ' + (21 * s) + 'px ' + F_READ; ctx.fillStyle = 'rgba(255,226,160,.92)';
+    wrapLines(ctx, cl, W * 0.82).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, W / 2, H * 0.64 + i * 32 * s));
+  }
+  ctx.font = '500 ' + (20 * s) + 'px ' + F_READ; ctx.fillStyle = 'rgba(244,239,226,.5)';
+  ctx.fillText(g + '조 · 2026 단편영화 수업', W / 2, H * (cl ? 0.86 : 0.68));
 }
 function paintSubtitle(ctx, W, H, o){
   const s = W / 1280, style = o.style || 'classic';
@@ -1696,7 +2003,7 @@ function paintSubtitle(ctx, W, H, o){
 function paintScene(ctx, W, H, media, o){
   const s = W / 1280;
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  if (media){ try { ctx.drawImage(media, 0, 0, W, H); } catch(e){} }
+  if (media){ ctx.save(); try { ctx.filter = o.filter || 'none'; ctx.drawImage(media, 0, 0, W, H); } catch(e){} ctx.restore(); }
   // letterbox
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H * 0.128); ctx.fillRect(0, H - H * 0.128, W, H * 0.128);
   // role tag top-left
@@ -1725,11 +2032,14 @@ function drawPoster(ctx, W, H, d, g, v){
   const s = W / 1280;
   ctx.fillStyle = '#0c0f16'; ctx.fillRect(0, 0, W, H);
   if (v){
+    ctx.save();
     try {
       const vw = v.videoWidth || 16, vh = v.videoHeight || 9;
       const sc = Math.max(W / vw, H / vh), dw = vw * sc, dh = vh * sc;
+      ctx.filter = lookCss(d);
       ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
     } catch(e){}
+    ctx.restore();
   } else {
     ctx.fillStyle = 'rgba(255,255,255,.06)';
     for (let i = 0; i < 9; i++){ ctx.fillRect(26 * s, (40 + i * 76) * s, 26 * s, 42 * s); ctx.fillRect(W - 52 * s, (40 + i * 76) * s, 26 * s, 42 * s); }
@@ -1750,17 +2060,23 @@ function drawPoster(ctx, W, H, d, g, v){
   const title = d.p.title || '제목 없는 단편영화';
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 3 * s;
   fitSize(ctx, title, W - 128 * s, 104 * s, 40 * s, px => '400 ' + px + 'px ' + F_DISP);
-  ctx.fillStyle = '#f6f1e6'; ctx.fillText(title, 64 * s, H - 168 * s);
+  ctx.fillStyle = '#f6f1e6'; ctx.fillText(title, 64 * s, H - 204 * s);
   ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
 
   if (d.p.logline){
     ctx.font = '500 ' + (28 * s) + 'px ' + F_READ; ctx.fillStyle = 'rgba(246,241,230,.88)';
-    wrapLines(ctx, d.p.logline, W - 128 * s).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 64 * s, H - 110 * s + i * 38 * s));
+    wrapLines(ctx, d.p.logline, W - 128 * s).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 64 * s, H - 148 * s + i * 36 * s));
+  }
+  const cl = creditLine(d);
+  if (cl){
+    fitSize(ctx, cl, W - 128 * s, 21 * s, 14 * s, px => '700 ' + px + 'px ' + F_READ);
+    ctx.fillStyle = 'rgba(255,224,150,.95)';
+    ctx.fillText(cl, 64 * s, H - 62 * s);
   }
   const vv = VARIANTS.find(x => x.id === d.cast.variant);
   ctx.font = '700 ' + (22 * s) + 'px ' + F_READ; ctx.fillStyle = 'rgba(246,241,230,.72)';
-  ctx.fillText('출연 ' + (d.cast.hero || '주인공') + (vv ? ' · ' + vv.name : ''), 64 * s, H - 34 * s);
-  ctx.textAlign = 'right'; ctx.fillText('2026 단편영화 수업', W - 64 * s, H - 34 * s); ctx.textAlign = 'left';
+  ctx.fillText('출연 ' + (d.cast.hero || '주인공') + (vv ? ' · ' + vv.name : ''), 64 * s, H - 26 * s);
+  ctx.textAlign = 'right'; ctx.fillText('2026 단편영화 수업', W - 64 * s, H - 26 * s); ctx.textAlign = 'left';
 }
 
 /* ── 영상 녹화 내보내기 ── */
@@ -1800,17 +2116,19 @@ function loadExportVideo(ev, url){
     const fin = () => { if (done) return; done = true; clearTimeout(to); ev.removeEventListener('loadeddata', fin); ev.removeEventListener('error', fin); res(); };
     const to = setTimeout(fin, 8000);
     ev.addEventListener('loadeddata', fin); ev.addEventListener('error', fin);
+    try { ev.preload = 'auto'; } catch(e){}
     ev.src = url; try { ev.load(); } catch(e){}
   });
 }
-function waitSceneEnd(ev, dur){
+function waitSceneEnd(ev, start, dur){
+  const endT = start + dur;
   return new Promise(res => {
     let done = false;
     const fin = () => { if (done) return; done = true; ev.removeEventListener('timeupdate', onT); ev.removeEventListener('ended', fin); clearInterval(iv); clearTimeout(to); res(); };
-    const onT = () => { if (ev.ended || ev.currentTime >= dur - 0.04) fin(); };
+    const onT = () => { if (ev.ended || ev.currentTime >= endT - 0.04) fin(); };
     ev.addEventListener('timeupdate', onT); ev.addEventListener('ended', fin);
-    const iv = setInterval(() => { if (expState.cancel || ev.ended || ev.currentTime >= dur - 0.04) fin(); }, 80);
-    const to = setTimeout(fin, (dur + 4) * 1000);
+    const iv = setInterval(() => { if (expState.cancel || ev.ended || ev.currentTime >= endT - 0.04) fin(); }, 80);
+    const to = setTimeout(fin, (dur + 5) * 1000);
   });
 }
 async function startExport(fps){
@@ -1875,7 +2193,7 @@ async function startExport(fps){
       const e = (performance.now() - sceneStart) / 1000;
       let ta = 0;
       if (e >= 0 && e < 1.25) ta = e < 0.2 ? e / 0.2 : (e < 0.85 ? 1 : Math.max(0, (1.25 - e) / 0.4));
-      paintScene(ctx, W, H, ev.readyState >= 2 ? ev : null, {role: ROLES[curIdx], index: curIdx, line: fillTokens(s.line), caption: fillTokens(s.caption), who: d.cast.hero || '', style: d.cast.sub, trans: fillTokens(s.trans), transAlpha: ta});
+      paintScene(ctx, W, H, ev.readyState >= 2 ? ev : null, {role: ROLES[curIdx], index: curIdx, line: fillTokens(s.line), caption: fillTokens(s.caption), who: d.cast.hero || '', style: d.cast.sub, trans: fillTokens(s.trans), transAlpha: ta, filter: lookCss(d)});
     } else { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
     setExpProg((performance.now() - t0) / 1000 / total);
     expState.raf = requestAnimationFrame(tick);
@@ -1893,10 +2211,18 @@ async function startExport(fps){
       setExpStatus('장면 ' + (i + 1) + '/5 · ' + ROLES[i] + ' 녹화 중… (약 ' + Math.max(0, Math.ceil(total - (performance.now() - t0) / 1000)) + '초 남음)');
       await loadExportVideo(ev, clipUrls[i]);
       if (expState.cancel){ canceled = true; break; }
-      try { ev.currentTime = 0; } catch(e){}
+      const sStart = clampStart(d.tl[i].start);
+      if (sStart > 0 && !videoSeekable(ev)){
+        const burl = await toBlobUrl(clipUrls[i]).catch(() => '');
+        if (expState.cancel){ canceled = true; break; }
+        if (burl && burl !== clipUrls[i]) await loadExportVideo(ev, burl);
+      }
+      if (expState.cancel){ canceled = true; break; }
+      await seekTo(ev, sStart);
+      if (expState.cancel){ canceled = true; break; }
       sceneStart = performance.now();
       await ev.play().catch(() => {});
-      await waitSceneEnd(ev, Math.min(8, d.tl[i].dur || 8));
+      await waitSceneEnd(ev, sStart, effDur(d.tl[i]));
       try { ev.pause(); } catch(e){}
     }
     if (!expState.cancel){ mode = {kind:'end'}; setExpStatus('엔딩 크레딧 녹화 중…'); await wait(2600); }
@@ -1928,6 +2254,59 @@ async function startExport(fps){
   $('#expResult').hidden = false;
 }
 
+/* ══════════ 13.5 발표자 대본 (보기·복사) ══════════ */
+function buildScriptLines(d, g){
+  const out = [];
+  const genre = curGenre(d);
+  out.push('🎬 ' + (d.p.title || '제목 없는 단편영화'));
+  out.push(g + '조' + (genre ? ' · ' + genre : '') + ' · 약 ' + sumDur(g) + '초 · 5장면');
+  if (d.p.logline) out.push('한 줄 설정: ' + d.p.logline);
+  const cl = creditLine(d);
+  if (cl) out.push('제작진: ' + cl);
+  const v = variantOf(d);
+  out.push('주인공: ' + (d.cast.hero || '주인공') + (v ? ' (' + v.name + ')' : ''));
+  out.push('영화 색감: ' + curFilter(d).name);
+  out.push('');
+  d.tl.forEach((s, k) => {
+    const st = clampStart(s.start);
+    out.push('[' + (k + 1) + '] ' + ROLES[k] + ' — ' + ROLE_HINT[ROLES[k]]);
+    const tr = fillTokens(s.trans).trim();
+    out.push('  · 전환 자막: ' + (tr || '없음'));
+    const cap = fillTokens(s.caption).trim();
+    if (cap) out.push('  · 화면 자막: ' + cap);
+    const line = fillTokens(s.line).trim();
+    out.push('  · ' + (d.cast.hero || '주인공') + ': ' + (line || '(대사 없음)'));
+    out.push('  · 상영: ' + (st ? st + '초부터 ' : '0초부터 ') + effDur(s) + '초');
+    out.push('');
+  });
+  out.push('— ' + g + '조 · 2026 단편영화 수업');
+  return out.join('\n');
+}
+function openScript(){
+  const d = G[curG];
+  $('#scriptText').textContent = buildScriptLines(d, curG);
+  $('#scriptCopyStatus').textContent = '';
+  $('#scriptModal').hidden = false;
+  try { $('#btnScriptClose').focus(); } catch(e){}
+}
+function closeScript(){ const m = $('#scriptModal'); if (m) m.hidden = true; }
+async function copyScript(){
+  const text = $('#scriptText').textContent;
+  let ok = false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok = true; } } catch(e){ ok = false; }
+  if (!ok){
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta);
+      ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
+    } catch(e){ ok = false; }
+  }
+  if (!ok){
+    try { const r = document.createRange(); r.selectNodeContents($('#scriptText')); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch(e){}
+  }
+  $('#scriptCopyStatus').textContent = ok ? '📋 대본을 복사했어요. 메신저나 노트에 붙여넣어 보세요.' : '복사가 막혀 있어요 — 위 대본을 직접 선택해 복사해 주세요.';
+}
+
 /* ══════════ 14. 이벤트 (위임) ══════════ */
 document.addEventListener('click', e => {
   const t = e.target;
@@ -1942,7 +2321,10 @@ document.addEventListener('click', e => {
   if (t.closest('[data-dismiss]')){ $('#repWarn').hidden = true; return; }
 
   const gen = t.closest('[data-genre]');
-  if (gen){ const g = gen.dataset.genre; G[curG].p.genre = (G[curG].p.genre === g ? '' : g); save(curG, 'p'); renderStep2(); renderAside(); return; }
+  if (gen){ const g = gen.dataset.genre; G[curG].p.genre = (G[curG].p.genre === g ? '' : g); skelPending = null; save(curG, 'p'); renderStep2(); renderAside(); return; }
+  const sk = t.closest('[data-skel]'); if (sk){ requestSkeleton(sk.dataset.skel); return; }
+  const skg = t.closest('[data-skel-go]'); if (skg){ applySkeleton(skg.dataset.skelGo); return; }
+  if (t.closest('[data-skel-cancel]')){ skelPending = null; renderStep2(); return; }
   const con = t.closest('[data-concept]'); if (con){ applyConcept(con.dataset.concept); return; }
   const cflow = t.closest('[data-concept-flow]'); if (cflow){ requestFlow(cflow.dataset.conceptFlow, true); return; }
   const ffill = t.closest('[data-flow-fill]'); if (ffill){ requestFlow(ffill.dataset.flowFill, false); return; }
@@ -1955,7 +2337,10 @@ document.addEventListener('click', e => {
   const vr = t.closest('[data-variant]'); if (vr){ G[curG].cast.variant = (G[curG].cast.variant === vr.dataset.variant ? '' : vr.dataset.variant); save(curG, 'cast'); renderStep3(); renderAside(); return; }
   const sb = t.closest('[data-sub]'); if (sb){ G[curG].cast.sub = sb.dataset.sub; save(curG, 'cast'); renderStep3(); renderAside(); return; }
   const role = t.closest('[data-role]'); if (role && role.dataset.role){ dlgRole = role.dataset.role; renderStep3(); return; }
+  const rcl = t.closest('[data-reco-line]');
+  if (rcl){ const inp = $('#f-line'); inp.value = rcl.dataset.recoLine; inp.dispatchEvent(new Event('input', {bubbles:true})); renderDlgReco(); toast('추천 대사를 넣었어요 — 그대로 쓰거나 고쳐 쓰세요.'); return; }
 
+  const lk = t.closest('[data-look]'); if (lk){ setLook(lk.dataset.look); return; }
   const flt = t.closest('[data-filter]'); if (flt){ libFilter = flt.dataset.filter; store.sset('mc.filter', libFilter); renderStep4(); return; }
   const lib = t.closest('[data-lib]'); if (lib){ libSel = lib.dataset.lib; renderStep4(); const pv = $('#libPreview'); if (pv && !pv.hidden && pv.scrollIntoView) { try{ pv.scrollIntoView({block:'nearest'}); }catch(e){} } return; }
   const asg = t.closest('[data-assign]'); if (asg && libSel){ assignClip(libSel, asg.dataset.assign); return; }
@@ -1967,6 +2352,10 @@ document.addEventListener('click', e => {
   if (t.closest('#btnStop')){ stopScreen(); return; }
   if (t.closest('#btnSkip')){ if (screenFinish) screenFinish(); return; }
   const jump = t.closest('[data-jump]'); if (jump && screenRunning){ stopScreen(); runScreen(+jump.dataset.jump); return; }
+  if (t.closest('#btnScript')){ openScript(); return; }
+  if (t.closest('#btnScriptClose')){ closeScript(); return; }
+  if (t.closest('#btnScriptCopy')){ copyScript(); return; }
+  if (t.id === 'scriptModal'){ closeScript(); return; }
 
   // export controls
   const fpsb = t.closest('[data-fps]'); if (fpsb){ expFps = +fpsb.dataset.fps; renderFpsOpts(); return; }
@@ -1974,6 +2363,7 @@ document.addEventListener('click', e => {
   if (t.closest('#expCancel')){ cancelExport(); return; }
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#scriptModal') && !$('#scriptModal').hidden){ closeScript(); return; }
   if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && e.target.id !== 'f-title' && e.target.id !== 'f-logline') e.target.blur();
 });
 
@@ -1986,7 +2376,11 @@ const FIELD_META = {
   'f-obstacle': {part:'plan', key:'obstacle', label:'방해'},
   'f-twist': {part:'plan', key:'twist', label:'반전'},
   'f-hero': {part:'cast', key:'hero', label:'주인공 이름'},
-  'f-partner': {part:'cast', key:'partner', label:'친구 이름'}
+  'f-partner': {part:'cast', key:'partner', label:'친구 이름'},
+  'f-dir': {part:'cast', key:'credits', sub:'dir', label:'감독 이름'},
+  'f-writer': {part:'cast', key:'credits', sub:'writer', label:'작가 이름'},
+  'f-editor': {part:'cast', key:'credits', sub:'editor', label:'편집 이름'},
+  'f-host': {part:'cast', key:'credits', sub:'host', label:'발표자 이름'}
 };
 function afterEdit(part){
   updateCounts(); renderAside(); refreshSafety();
@@ -2001,7 +2395,8 @@ Object.keys(FIELD_META).forEach(id => {
   const el = $('#' + id); if (!el) return;
   const m = FIELD_META[id];
   el.addEventListener('input', () => {
-    G[curG][m.part][m.key] = el.value;
+    if (m.sub){ if (!G[curG][m.part][m.key]) G[curG][m.part][m.key] = {}; G[curG][m.part][m.key][m.sub] = el.value; }
+    else G[curG][m.part][m.key] = el.value;
     validateEl(el, m.label); saveSoon(curG, m.part); afterEdit(m.part);
   });
 });
@@ -2009,7 +2404,7 @@ $('#f-line').addEventListener('input', () => {
   const i = ROLES.indexOf(dlgRole);
   G[curG].tl[i].line = $('#f-line').value;
   validateEl($('#f-line'), dlgRole + ' 대사'); saveSoon(curG, 'tl');
-  renderDlgDemo(); renderDlgTabs(); renderStep5(); renderAside(); refreshSafety(); updateCounts();
+  renderDlgReco(); renderDlgDemo(); renderDlgTabs(); renderStep5(); renderAside(); refreshSafety(); updateCounts();
 });
 $('#f-caption').addEventListener('input', () => {
   const i = ROLES.indexOf(dlgRole);
@@ -2018,7 +2413,10 @@ $('#f-caption').addEventListener('input', () => {
   renderDlgDemo(); renderStep5(); renderAside(); refreshSafety(); updateCounts();
 });
 $('#btnSuggest').addEventListener('click', () => {
-  const arr = SUGGEST[dlgRole]; const k = ((sugIdx[dlgRole] = (sugIdx[dlgRole] == null ? 0 : sugIdx[dlgRole] + 1)) % arr.length);
+  const s = G[curG].tl[ROLES.indexOf(dlgRole)];
+  const arr = recoLinesFor(s, dlgRole).lines; if (!arr || !arr.length) return;
+  const key = dlgRole + ':' + (s.clip || '');
+  const k = ((sugIdx[key] = (sugIdx[key] == null ? 0 : sugIdx[key] + 1)) % arr.length);
   $('#f-line').value = arr[k]; $('#f-line').dispatchEvent(new Event('input'));
   toast('추천 대사 ' + (k + 1) + '/' + arr.length);
 });
@@ -2026,6 +2424,8 @@ const sugIdx = {};
 $('#tlList').addEventListener('change', e => {
   const sel = e.target.closest('select[data-scene]');
   if (sel){ const k = +sel.dataset.scene; G[curG].tl[k].clip = sel.value; save(curG, 'tl'); renderStep5(); renderStep4(); renderStep6Gate(); renderAside(); refreshSafety(); return; }
+  const sts = e.target.closest('select[data-start]');
+  if (sts){ const k = +sts.dataset.start; G[curG].tl[k].start = clampStart(sts.value); save(curG, 'tl'); renderStep5(); renderAside(); return; }
   const ts = e.target.closest('select[data-trans-sel]');
   if (ts){
     const k = +ts.dataset.transSel;
@@ -2041,7 +2441,14 @@ $('#tlList').addEventListener('change', e => {
 });
 $('#tlList').addEventListener('input', e => {
   const rng = e.target.closest('input[data-dur]');
-  if (rng){ const k = +rng.dataset.dur; G[curG].tl[k].dur = +rng.value; const b = rng.parentNode.querySelector('b'); if (b) b.textContent = rng.value + '초'; renderTlBar(); saveSoon(curG, 'tl'); renderAside(); if (curStep === 7) renderFpsOpts(); return; }
+  if (rng){
+    const k = +rng.dataset.dur; const s = G[curG].tl[k]; s.dur = +rng.value;
+    const lbl = rng.parentNode; const b = lbl.querySelector('b'); if (b) b.textContent = effDur(s) + '초';
+    let note = lbl.querySelector('.dur-note'); const need = effDur(s) < (s.dur || 8);
+    if (need && !note){ note = document.createElement('span'); note.className = 'dur-note'; note.textContent = CLIP_LEN + '초 클립 끝에서 자동 종료'; lbl.appendChild(note); }
+    else if (!need && note){ note.remove(); }
+    renderTlBar(); saveSoon(curG, 'tl'); renderAside(); if (curStep === 7) renderFpsOpts(); return;
+  }
   const tin = e.target.closest('input[data-trans-inp]');
   if (tin){
     const k = +tin.dataset.transInp;
@@ -2056,7 +2463,7 @@ $('#libVideo').addEventListener('error', () => { if (libLoadedId) toast('미리�
 /* ══════════ 15. 시작 ══════════ */
 function renderAll(){
   renderStep1(); renderStep2(); renderStep3(); renderStep4(); renderStep5();
-  renderStep6Gate(); renderStep7Gate(); renderAside();
+  renderStep6Gate(); renderStep7Gate(); renderAside(); renderLookBoxes();
   $('#grpBadge').textContent = curG + '조';
   refreshSafety();
   const nav = $('#steps');
