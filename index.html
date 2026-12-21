@@ -2290,21 +2290,43 @@ function openScript(){
   try { $('#btnScriptClose').focus(); } catch(e){}
 }
 function closeScript(){ const m = $('#scriptModal'); if (m) m.hidden = true; }
-async function copyScript(){
+function legacyCopyText(text){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch(e){}
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch(e){ return false; }
+}
+function selectScriptText(){
+  try {
+    const r = document.createRange(); r.selectNodeContents($('#scriptText'));
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  } catch(e){}
+}
+function copyScript(){
   const text = $('#scriptText').textContent;
-  let ok = false;
-  try { if (navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok = true; } } catch(e){ ok = false; }
-  if (!ok){
+  const st = $('#scriptCopyStatus');
+  // iPhone(Pickle 화면)·구형 웹뷰는 navigator.clipboard를 막아 두어서, 탭과 같은 호출 스택에서 동기로 실행되는
+  // execCommand('copy')를 먼저 시도한다. 둘 다 막히면 대본 글을 전체 선택해 주고 길게 눌러 복사하게 안내한다.
+  if (legacyCopyText(text)){ st.textContent = '📋 대본을 복사했어요. 메신저나 노트에 붙여넣어 보세요.'; return; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
     try {
-      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta);
-      ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
-    } catch(e){ ok = false; }
+      navigator.clipboard.writeText(text).then(() => {
+        st.textContent = '📋 대본을 복사했어요. 메신저나 노트에 붙여넣어 보세요.';
+      }).catch(() => {
+        selectScriptText();
+        st.textContent = '복사가 막혀 있어요 — 위 대본을 길게 눌러 전체 선택 → 복사해 주세요.';
+      });
+      return;
+    } catch(e){}
   }
-  if (!ok){
-    try { const r = document.createRange(); r.selectNodeContents($('#scriptText')); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch(e){}
-  }
-  $('#scriptCopyStatus').textContent = ok ? '📋 대본을 복사했어요. 메신저나 노트에 붙여넣어 보세요.' : '복사가 막혀 있어요 — 위 대본을 직접 선택해 복사해 주세요.';
+  selectScriptText();
+  st.textContent = '복사가 막혀 있어요 — 위 대본을 길게 눌러 전체 선택 → 복사해 주세요.';
 }
 
 /* ══════════ 14. 이벤트 (위임) ══════════ */
